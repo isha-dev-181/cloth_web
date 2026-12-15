@@ -1,4 +1,4 @@
-git addimport { FabricCategory } from '../models/FabricCategory.js';
+import { FabricCategory } from '../models/FabricCategory.js';
 import { FabricItem } from '../models/FabricItem.js';
 
 /**

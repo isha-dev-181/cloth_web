@@ -6,7 +6,7 @@ import { gsap, useGSAP } from '../lib/gsap.js';
 import CtaBanner from '../components/CtaBanner.jsx';
 import ScrollReveal from '../components/ScrollReveal.jsx';
 import LoomMarquee from '../components/LoomMarquee.jsx';
-import AnimatedCounter from '../components/AnimatedCounter.jsx';
+import HeroSection from '../components/HeroSection.jsx';
 
 const FALLBACK_CATEGORIES = [
   {
@@ -86,7 +86,6 @@ export default function HomePage() {
   const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
   const [activeApproach, setActiveApproach] = useState(0);
   const pageRef = useRef(null);
-  const heroImgRef = useRef(null);
   const ventureImgRef = useRef(null);
 
   useEffect(() => {
@@ -102,25 +101,6 @@ export default function HomePage() {
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-stagger', {
-          y: 36,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power3.out',
-        });
-
-        gsap.to(heroImgRef.current, {
-          yPercent: -10,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.home-hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
         gsap.to(ventureImgRef.current, {
           yPercent: -10,
           ease: 'none',
@@ -153,77 +133,7 @@ export default function HomePage() {
 
   return (
     <div ref={pageRef}>
-      <section className="home-hero container">
-        <div className="hero-copy">
-          <span className="eyebrow hero-stagger">Textile manufacturing · Surat, India</span>
-          <h1 className="hero-stagger">
-            Crafting fabrics.
-            <br />
-            <span className="serif-italic">Creating possibilities.</span>
-          </h1>
-          <p className="hero-stagger">
-            Textile experience shaped by people, process and possibility—bringing together
-            weaving heritage, quality discipline and collaborative fabric development.
-          </p>
-
-          <div className="hero-actions hero-stagger">
-            <Link to="/business" className="button button-dark">
-              Explore our business <ArrowUpRight size={16} />
-            </Link>
-            <Link to="/about" className="text-link">
-              Discover Ashima <ArrowUpRight size={15} />
-            </Link>
-          </div>
-
-          <div className="hero-stats-row hero-stagger">
-            <div className="hero-stat">
-              <strong>
-                <AnimatedCounter target={1989} />
-              </strong>
-              <span>Founded in Surat</span>
-            </div>
-            <div className="hero-stat">
-              <strong>
-                <AnimatedCounter target={4} prefix="0" />
-              </strong>
-              <span>Core Fabric Lines</span>
-            </div>
-            <div className="hero-stat">
-              <strong>
-                <AnimatedCounter target={380} suffix=" GSM" />
-              </strong>
-              <span>Up to Heavy Weave</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-visual hero-stagger">
-          <div className="hero-photo-wrap">
-            <img
-              ref={heroImgRef}
-              src="/images/factory/factory-weaving-floor.jpg"
-              alt="Original Ashima Fabrics weaving floor with rows of textile looms"
-            />
-            <span className="hero-floating-tag">01 / 06 · SURAT MILL</span>
-            <div className="photo-caption">Original Ashima Fabrics weaving floor</div>
-            <Link to="/business#fabric-catalog" className="hero-floating-card">
-              <div>
-                <span className="eyebrow" style={{ fontSize: 9 }}>
-                  Live Swatch Catalog
-                </span>
-                <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink)' }}>
-                  4 Lines · 65–380 GSM
-                </div>
-              </div>
-              <ArrowUpRight size={16} color="#5b4030" />
-            </Link>
-          </div>
-          <div className="hero-stamp">
-            <span>ASHIMA · FABRICS · INDIA</span>
-            <span>CHANGE · CONVERT · CREATE</span>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       <LoomMarquee />
 

@@ -2067,6 +2067,9 @@ p {
 }
 
 @media (max-width: 860px) {
+  .brand {
+    min-width: 0;
+  }
   .main-nav,
   .nav-enquiry {
     display: none;
@@ -2075,12 +2078,21 @@ p {
     display: inline-flex;
   }
   .mobile-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 20px 32px 28px;
-    background: var(--paper);
+    gap: 10px;
+    padding: 18px 24px 26px;
+    background: rgba(245, 241, 234, 0.98);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    z-index: 70;
   }
   .home-hero,
   .intro-grid,
@@ -2102,37 +2114,160 @@ p {
   .kpi-grid,
   .modal-card {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .business-weave,
+  .business-copy,
+  .strength-detail-copy,
+  .strength-art {
+    order: initial !important;
+  }
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .bento-card,
+  .bento-card.bento-wide,
+  .bento-card.bento-narrow {
+    grid-column: 1 / -1;
   }
   .hero-photo-wrap {
     height: 360px;
+  }
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+  .modal-backdrop {
+    padding: 12px;
+  }
+  .modal-visual {
+    min-height: 210px;
+    height: 220px;
   }
 }
 
 @media (max-width: 600px) {
   .container {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
   }
-  .section-pad {
-    padding-block: 64px;
+  .section-pad,
+  .venture-section,
+  .folio-section,
+  .timeline-section,
+  .spec-band,
+  .catalog-section,
+  .csr-strip,
+  .csr-pillars,
+  .cta-section,
+  .contact-map-band,
+  .manifesto-band,
+  .founder-band {
+    padding-block: 56px;
   }
-  .bento-card,
-  .bento-card.bento-wide,
-  .bento-card.bento-narrow,
+  .home-hero {
+    padding-top: 32px;
+    padding-bottom: 48px;
+    gap: 32px;
+  }
+  .page-hero {
+    padding-top: 32px;
+  }
+  .page-hero-visual {
+    height: 240px;
+  }
+  .hero-photo-wrap {
+    height: 310px;
+  }
+  .hero-floating-tag {
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+  .hero-floating-card {
+    right: 12px;
+    bottom: 50px;
+    padding: 9px 12px;
+  }
+  .hero-stats-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .hero-stat strong {
+    font-size: 20px;
+  }
+  .hero-stat span {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+  }
+  .hero-stamp {
+    font-size: 9.5px;
+  }
+  .bento-visual,
+  .business-weave,
+  .strength-art,
+  .csr-strip-visual {
+    height: 220px;
+  }
+  .venture-image {
+    height: 290px;
+  }
   .fabric-grid,
   .form-grid,
-  .footer-main,
-  .hero-stats-row {
+  .footer-main {
     grid-template-columns: 1fr;
-    grid-column: span 1;
+  }
+  .timeline {
+    padding-left: 20px;
   }
   .timeline-item {
     grid-template-columns: 1fr;
     gap: 8px;
+    padding: 20px 18px;
+  }
+  .timeline-item::before {
+    left: -19px;
+    top: 24px;
+  }
+  .folio-book {
+    height: 360px;
   }
   .folio-inside {
     grid-template-columns: 1fr;
   }
   .folio-inside-img {
-    height: 150px;
+    height: 145px;
+  }
+  .folio-inside-copy {
+    padding: 16px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .folio-cover {
+    padding: 22px;
+  }
+  .intro-side-note,
+  .about-lead-mark,
+  .csr-card,
+  .spec-card,
+  .commitment-steps,
+  .enquiry-form,
+  .modal-body,
+  .map-art {
+    padding: 22px 18px;
+  }
+  .modal-spec-table {
+    grid-template-columns: 1fr;
+  }
+  .intent-tabs {
+    grid-template-columns: 1fr;
+  }
+  .footer-watermark {
+    font-size: clamp(2rem, 11vw, 4rem);
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
