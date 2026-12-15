@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, ArrowUpRight } from 'lucide-react';
-import { api } from '../api/client.js';
+import { gsap, useGSAP } from '../lib/gsap.js';
+import { STATIC_CATEGORIES, STATIC_FABRICS } from '../data/fabricsData.js';
 import PageHero from '../components/PageHero.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
 import FabricModal from '../components/FabricModal.jsx';
 import ScrollReveal from '../components/ScrollReveal.jsx';
+import './BusinessPage.css';
 
 const COMPOSITIONS = ['all', 'Polyester', 'Cationic', 'Nylon'];
 
@@ -13,32 +15,62 @@ export default function BusinessPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') || 'all';
 
-  const [categories, setCategories] = useState([]);
-  const [fabrics, setFabrics] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedComposition, setSelectedComposition] = useState('all');
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
   const [activeFabric, setActiveFabric] = useState(null);
+  const categoriesRef = useRef(null);
 
-  useEffect(() => {
-    api
-      .getCategories()
-      .then((res) => setCategories(res.data || []))
-      .catch(() => {});
-  }, []);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(max-width: 860px) and (prefers-reduced-motion: no-preference)', () => {
+        const rows = gsap.utils.toArray('.business-row');
+        rows.forEach((row, idx) => {
+          const nextRow = rows[idx + 1];
+          if (!nextRow) return;
+          gsap.to(row, {
+            scale: 0.94,
+            opacity: 0.86,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: nextRow,
+              start: 'top 78%',
+              end: 'top 22%',
+              scrub: true,
+            },
+          });
+        });
+      });
+    },
+    { scope: categoriesRef }
+  );
 
-  useEffect(() => {
-    setLoading(true);
-    api
-      .getFabrics({
-        category: selectedCategory,
-        composition: selectedComposition,
-        search,
-      })
-      .then((res) => setFabrics(res.data || []))
-      .catch(() => setFabrics([]))
-      .finally(() => setLoading(false));
+  const fabrics = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return STATIC_FABRICS.filter((item) => {
+      if (selectedCategory !== 'all' && item.categorySlug !== selectedCategory) return false;
+      if (
+        selectedComposition !== 'all' &&
+        !item.composition.toLowerCase().includes(selectedComposition.toLowerCase())
+      ) {
+        return false;
+      }
+      if (q) {
+        const haystack = [
+          item.name,
+          item.code,
+          item.categoryName,
+          item.composition,
+          item.weaveType,
+          item.useCase,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
   }, [selectedCategory, selectedComposition, search]);
 
   function handleCategorySelect(slug) {
@@ -56,66 +88,94 @@ export default function BusinessPage() {
       <PageHero
         eyebrow="Our business"
         indexLabel="03 / 06"
-        title="Fabrics shaped around how you create."
-        description="A fabric-focused business spanning home furnishing, fancy dress material, shirting and a broader range of textile requirements."
+        title="Fabrics shaped around"
+        italicTitle="how you create."
+        description="A fabric-focused business spanning home furnishing, fancy dress material, shirting and custom greige or finished textile requirements."
         image="/images/products/textile-range.png"
         imageAlt="A range of woven textile samples"
         caption="A world of fabric possibilities"
+        stamp="4 CORE LINES · SURAT"
+        primaryCta={{ label: 'Explore swatches', href: '#fabric-catalog' }}
+        secondaryCta={{ label: 'Request custom weave', to: '/contact' }}
+        stats={[
+          { value: '04', label: 'Core Fabric Lines' },
+          { value: '08', label: 'Curated Swatches' },
+          { value: '65–380', label: 'GSM Range' },
+        ]}
       />
 
       <section className="container section-pad" style={{ paddingBottom: 40 }}>
-        <span className="eyebrow">Fabric categories</span>
-        <h2 style={{ marginTop: 10, marginBottom: 14 }}>Four core directions.</h2>
-        <p className="lead-copy" style={{ maxWidth: 680 }}>
-          Our business is centred on understanding fabric requirements and developing the right
-          construction, yarn denier and finish for each application.
-        </p>
+        <ScrollReveal>
+          <span className="eyebrow">Fabric categories</span>
+          <h2 style={{ marginTop: 10, marginBottom: 14 }}>Four core directions.</h2>
+          <p className="lead-copy" style={{ maxWidth: 680 }}>
+            Our business is centred on understanding fabric requirements and developing the right
+            construction, yarn denier and finish for each application.
+          </p>
+        </ScrollReveal>
       </section>
 
-      <section className="container business-categories">
-        {categories.map((cat, idx) => {
+      <section ref={categoriesRef} className="container business-categories">
+        {STATIC_CATEGORIES.map((cat, idx) => {
           const isReversed = idx % 2 === 1;
           return (
-            <ScrollReveal key={cat.slug}>
-              <div className="business-row">
-                <div className="business-number tabular">{cat.number}</div>
-                <div className="business-weave" style={isReversed ? { order: 3 } : undefined}>
+            <div key={cat.slug} className="business-row">
+              <div className="business-number tabular">{cat.number}</div>
+              <div
+                className="business-weave-wrap"
+                style={isReversed ? { order: 3 } : undefined}
+              >
+                <div className="business-weave-backing" aria-hidden="true" />
+                <div className="business-weave">
+                  <span className="business-mobile-no tabular">{cat.number}</span>
                   <img src={cat.businessImage || cat.image} alt={cat.title} loading="lazy" />
                 </div>
-                <div className="business-copy" style={isReversed ? { order: 2 } : undefined}>
-                  <span className="eyebrow">Product category / {cat.number}</span>
-                  <h3 style={{ marginTop: 8 }}>{cat.title}</h3>
-                  <p>{cat.description}</p>
-                  <div className="rd-points" style={{ marginTop: 0, marginBottom: 18 }}>
-                    {(cat.applications || []).map((app) => (
-                      <span key={app} className="tag-pill">
-                        {app}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="text-link"
-                    style={{
-                      background: 'none',
-                      borderTop: 0,
-                      borderLeft: 0,
-                      borderRight: 0,
-                      cursor: 'pointer',
-                      paddingInline: 0,
-                    }}
-                    onClick={() => {
-                      handleCategorySelect(cat.slug);
-                      document
-                        .getElementById('fabric-catalog')
-                        ?.scrollIntoView({ behavior: 'smooth' });
-                    }}
-                  >
-                    Browse {cat.title.toLowerCase()} swatches <ArrowUpRight size={15} />
-                  </button>
-                </div>
               </div>
-            </ScrollReveal>
+              <div className="business-copy" style={isReversed ? { order: 2 } : undefined}>
+                <span className="eyebrow">Product category / {cat.number}</span>
+                <h3 style={{ marginTop: 8 }}>{cat.title}</h3>
+                <p>{cat.description}</p>
+
+                <div className="business-range-strip">
+                  <div>
+                    <span>Weight</span>
+                    <strong className="tabular">{cat.gsmRange}</strong>
+                  </div>
+                  <div>
+                    <span>Denier</span>
+                    <strong className="tabular">{cat.denierRange}</strong>
+                  </div>
+                </div>
+
+                <div className="rd-points" style={{ marginTop: 0, marginBottom: 18 }}>
+                  {cat.applications.map((app) => (
+                    <span key={app} className="tag-pill">
+                      {app}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="text-link"
+                  style={{
+                    background: 'none',
+                    borderTop: 0,
+                    borderLeft: 0,
+                    borderRight: 0,
+                    cursor: 'pointer',
+                    paddingInline: 0,
+                  }}
+                  onClick={() => {
+                    handleCategorySelect(cat.slug);
+                    document
+                      .getElementById('fabric-catalog')
+                      ?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                >
+                  Browse {cat.title.toLowerCase()} swatches <ArrowUpRight size={15} />
+                </button>
+              </div>
+            </div>
           );
         })}
       </section>
@@ -123,12 +183,10 @@ export default function BusinessPage() {
       <section id="fabric-catalog" className="container catalog-section">
         <div className="section-header-row" style={{ marginBottom: 10 }}>
           <div>
-            <span className="eyebrow">Interactive Swatch Explorer · Live from MongoDB</span>
+            <span className="eyebrow">Interactive Swatch Explorer · Curated Archive</span>
             <h2>Explore fabric specifications &amp; request samples.</h2>
           </div>
-          <span className="tag-pill tabular">
-            {loading ? 'Loading...' : `${fabrics.length} swatches`}
-          </span>
+          <span className="tag-pill tabular">{fabrics.length} swatches</span>
         </div>
 
         <div className="catalog-toolbar">
@@ -141,7 +199,7 @@ export default function BusinessPage() {
               >
                 All Categories
               </button>
-              {categories.map((cat) => (
+              {STATIC_CATEGORIES.map((cat) => (
                 <button
                   key={cat.slug}
                   type="button"
@@ -179,9 +237,7 @@ export default function BusinessPage() {
           </div>
         </div>
 
-        {loading ? (
-          <p className="lead-copy">Loading fabric catalog...</p>
-        ) : fabrics.length === 0 ? (
+        {fabrics.length === 0 ? (
           <p className="lead-copy">No matching fabric swatches found. Try clearing your filter.</p>
         ) : (
           <div className="fabric-grid">
@@ -207,14 +263,14 @@ export default function BusinessPage() {
                     </div>
                   </div>
 
-                  <button
+                  {/* <button
                     type="button"
                     className="button button-outline"
                     style={{ marginTop: 12, width: '100%' }}
                     onClick={() => setActiveFabric(item)}
                   >
                     Inspect &amp; Request Swatch <ArrowUpRight size={15} />
-                  </button>
+                  </button> */}
                 </div>
               </article>
             ))}
@@ -232,27 +288,33 @@ export default function BusinessPage() {
           </p>
 
           <div className="spec-grid">
-            <div className="spec-card">
-              <h3>Composition</h3>
-              <p>
-                Polyester, polyester blends, cationic blends and nylon blends tailored for colour
-                depth, strength and handfeel.
-              </p>
-            </div>
-            <div className="spec-card">
-              <h3>Denier &amp; GSM</h3>
-              <p>
-                Fine-tuned yarn denier and fabric weight specifications matched to your end
-                application—from airy 70 GSM to heavy 380 GSM.
-              </p>
-            </div>
-            <div className="spec-card">
-              <h3>Weaving &amp; Sampling</h3>
-              <p>
-                Supported by water-jet and rapier loom infrastructure with dedicated fabric
-                sampling and development support.
-              </p>
-            </div>
+            <ScrollReveal>
+              <div className="spec-card">
+                <h3>Composition</h3>
+                <p>
+                  Polyester, polyester blends, cationic blends and nylon blends tailored for colour
+                  depth, strength and handfeel.
+                </p>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delay={80}>
+              <div className="spec-card">
+                <h3>Denier &amp; GSM</h3>
+                <p>
+                  Fine-tuned yarn denier and fabric weight specifications matched to your end
+                  application—from airy 70 GSM to heavy 380 GSM.
+                </p>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delay={160}>
+              <div className="spec-card">
+                <h3>Weaving &amp; Sampling</h3>
+                <p>
+                  Supported by water-jet and rapier loom infrastructure with dedicated fabric
+                  sampling and development support.
+                </p>
+              </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

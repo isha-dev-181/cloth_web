@@ -40,11 +40,20 @@ export default function CsrPage() {
       <PageHero
         eyebrow="Corporate social responsibility"
         indexLabel="05 / 06"
-        title="Progress with responsibility."
+        title="Progress with"
+        italicTitle="responsibility."
         description="We believe responsible manufacturing begins with awareness, care for resources and respect for the environment around us."
         image="/images/fabrics/resource-care.png"
         imageAlt="Illustrative textile facility with greenery and water treatment channel"
         caption="Care in the way we move forward"
+        stamp="SUSTAINABLE OPERATIONS"
+        primaryCta={{ label: 'Our pillars', href: '#csr-pillars' }}
+        secondaryCta={{ label: 'Contact our team', to: '/contact' }}
+        stats={[
+          { value: 'Water', label: 'Responsible Use' },
+          { value: 'Waste', label: 'Clean Handling' },
+          { value: '100%', label: 'Norm Compliance' },
+        ]}
       />
 
       <section className="container section-pad">
@@ -61,7 +70,7 @@ export default function CsrPage() {
         </ScrollReveal>
       </section>
 
-      <section className="csr-pillars">
+      <section id="csr-pillars" className="csr-pillars">
         <div className="container">
           <span className="eyebrow">Our responsibility pillars</span>
           <h2 style={{ marginTop: 10 }}>Care in the way we move forward.</h2>
@@ -102,7 +111,8 @@ export default function CsrPage() {
             </p>
           </ScrollReveal>
 
-          <ScrollReveal delay={100}>
+          <ScrollReveal delay={100} className="commitment-wrap">
+            <div className="commitment-backing" aria-hidden="true" />
             <div className="commitment-steps">
               <div className="commitment-step">
                 <span className="eyebrow tabular">01</span>

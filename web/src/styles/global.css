@@ -529,30 +529,7 @@ p {
   color: #998a7d;
 }
 
-/* Subpage Hero */
-.page-hero {
-  padding-top: 52px;
-  padding-bottom: 0;
-}
-
-.page-hero-body {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 50px;
-  align-items: center;
-  margin-top: 16px;
-}
-
-.page-hero-copy h1 {
-  margin: 12px 0 18px;
-}
-
-.page-hero-copy p {
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 500px;
-}
-
+/* Visual Frame (R&D & Shared) */
 .page-hero-visual {
   height: 340px;
   margin: 0;
@@ -1575,6 +1552,32 @@ p {
   margin-bottom: 14px;
 }
 
+.strength-art-wrap,
+.commitment-wrap {
+  position: relative;
+  padding: 0 0 12px 12px;
+}
+
+.strength-art-backing,
+.commitment-backing {
+  position: absolute;
+  inset: 12px 12px 0 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.strength-art-wrap .strength-art,
+.commitment-wrap .commitment-steps {
+  position: relative;
+  box-shadow: var(--shadow-card);
+}
+
+.commitment-wrap .commitment-steps {
+  border-left: 3px solid var(--brown);
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .fabric-grid {
@@ -1587,7 +1590,6 @@ p {
 
 @media (max-width: 860px) {
   .home-hero,
-  .page-hero-body,
   .folio-layout,
   .about-lead,
   .timeline-grid,
@@ -1605,10 +1607,20 @@ p {
     gap: 28px;
   }
   .business-weave,
+  .business-weave-wrap,
   .business-copy,
   .strength-detail-copy,
-  .strength-art {
+  .strength-art,
+  .strength-art-wrap {
     order: initial !important;
+  }
+  .strength-art-wrap,
+  .commitment-wrap {
+    padding: 0;
+  }
+  .strength-art-backing,
+  .commitment-backing {
+    display: none;
   }
   .hero-photo-wrap {
     height: 360px;
@@ -1646,9 +1658,6 @@ p {
     padding-top: 32px;
     padding-bottom: 48px;
     gap: 32px;
-  }
-  .page-hero {
-    padding-top: 32px;
   }
   .page-hero-visual {
     height: 210px;

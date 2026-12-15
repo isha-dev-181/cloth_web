@@ -58,8 +58,8 @@ export default function OpeningSwatchFolio() {
                   <strong style={{ display: 'block', marginTop: 8 }}>1989</strong>
                 </div>
                 <p style={{ fontSize: 13, color: 'var(--muted)' }}>
-                  Founded by Sanjay Mangukiya and family—rooted in enterprise, loom craft and
-                  continuous progress.
+                  Rooted in enterprise, loom craft and continuous progress across grey and finished
+                  fabrics.
                 </p>
                 <span style={{ fontSize: 10, letterSpacing: '0.14em', color: 'var(--bronze)' }}>
                   CHANGE · CONVERT · CREATE

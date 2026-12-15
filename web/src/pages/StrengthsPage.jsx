@@ -38,21 +38,32 @@ export default function StrengthsPage() {
       <PageHero
         eyebrow="The Ashima difference"
         indexLabel="04 / 06"
-        title="Capability in every detail."
+        title="Capability in"
+        italicTitle="every detail."
         description="A considered approach to manufacturing, quality and customer relationships—built around the fundamentals that matter."
         image="/images/fabrics/illustrative-loom.png"
         imageAlt="Illustrative loom weaving a wide roll of ivory fabric"
         caption="Strong foundations · Steady progress"
+        stamp="SURAT INFRASTRUCTURE"
+        primaryCta={{ label: 'Explore capabilities', href: '#strengths-list' }}
+        secondaryCta={{ label: 'Browse swatches', to: '/business#fabric-catalog' }}
+        stats={[
+          { value: 'Water-Jet', label: '& Rapier Looms' },
+          { value: 'Lab Tested', label: 'Every Batch' },
+          { value: 'Custom R&D', label: 'Sampling Desk' },
+        ]}
       />
 
-      <section className="container section-pad" style={{ paddingBottom: 20 }}>
-        <span className="eyebrow">Our strengths</span>
-        <h2 style={{ marginTop: 10 }}>Strong foundations. Steady progress.</h2>
-        <p className="lead-copy" style={{ maxWidth: 700, marginTop: 12 }}>
-          Our strengths are expressed through the way we approach our work: investing in
-          manufacturing knowledge, keeping quality at the centre and working closely with customers
-          to understand their needs.
-        </p>
+      <section id="strengths-list" className="container section-pad" style={{ paddingBottom: 20 }}>
+        <ScrollReveal>
+          <span className="eyebrow">Our strengths</span>
+          <h2 style={{ marginTop: 10 }}>Strong foundations. Steady progress.</h2>
+          <p className="lead-copy" style={{ maxWidth: 700, marginTop: 12 }}>
+            Our strengths are expressed through the way we approach our work: investing in
+            manufacturing knowledge, keeping quality at the centre and working closely with
+            customers to understand their needs.
+          </p>
+        </ScrollReveal>
       </section>
 
       <section className="container strength-detail-list">
@@ -71,8 +82,11 @@ export default function StrengthsPage() {
                     <h3>{item.title}</h3>
                     <p className="lead-copy">{item.description}</p>
                   </div>
-                  <div className="strength-art" style={isReversed ? { order: 2 } : undefined}>
-                    <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                  <div className="strength-art-wrap" style={isReversed ? { order: 2 } : undefined}>
+                    <div className="strength-art-backing" aria-hidden="true" />
+                    <div className="strength-art">
+                      <img src={item.image} alt={item.imageAlt} loading="lazy" />
+                    </div>
                   </div>
                 </div>
               </div>

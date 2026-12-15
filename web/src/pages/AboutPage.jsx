@@ -1,14 +1,50 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { gsap, useGSAP } from '../lib/gsap.js';
-import PageHero from '../components/PageHero.jsx';
 import CtaBanner from '../components/CtaBanner.jsx';
 import ScrollReveal from '../components/ScrollReveal.jsx';
 import OpeningSwatchFolio from '../components/OpeningSwatchFolio.jsx';
 import AnimatedCounter from '../components/AnimatedCounter.jsx';
+import './AboutPage.css';
 
 export default function AboutPage() {
+  const heroRef = useRef(null);
+  const bgImgRef = useRef(null);
   const timelineRef = useRef(null);
   const fillRef = useRef(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('.about-hero-stagger', {
+          y: 28,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power3.out',
+        });
+
+        gsap.fromTo(
+          bgImgRef.current,
+          { scale: 1.08, yPercent: 0 },
+          {
+            scale: 1,
+            yPercent: -8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      });
+    },
+    { scope: heroRef }
+  );
 
   useGSAP(
     () => {
@@ -31,43 +67,76 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="The Ashima story"
-        indexLabel="02 / 06"
-        title="A legacy woven through time."
-        description="A family-led textile journey shaped by enterprise, experience and a continuing ambition to grow."
-        image="/images/fabrics/fabric-textures.png"
-        imageAlt="Illustrative woven fabrics and yarn in warm natural colors"
-        caption="A closer look at Ashima Fabrics"
-      />
+      <section ref={heroRef} className="about-hero">
+        <div className="about-hero-bg" aria-hidden="true">
+          <img
+            ref={bgImgRef}
+            src="/images/factory/factory-weaving-floor.jpg"
+            alt="Original Ashima Fabrics weaving floor with rows of textile looms"
+          />
+        </div>
+        <div className="about-hero-scrim" aria-hidden="true" />
 
-      <section className="container about-lead section-pad">
-        <ScrollReveal>
-          <span className="eyebrow">History &amp; progression</span>
-          <h2>From a small textile unit to a growing enterprise.</h2>
-          <p className="lead-copy">
-            Growing on foundations laid by a closely knit family, Ashima Fabrics is a textile
-            enterprise based in Surat, the textile hub of India. The founders, including Sanjay
-            Mangukiya, arrived in Surat in 1989 and established a small textile unit.
-          </p>
-          <p className="lead-copy">
-            With a vision to build an integrated textile enterprise and the support of its
-            workforce, the business expanded into grey fabrics, weaving, finished fabrics and
-            industrial infrastructure.
-          </p>
-        </ScrollReveal>
+        <div className="container about-hero-inner">
+          <div className="about-hero-copy">
+            <span className="eyebrow about-hero-stagger tabular">The Ashima story · 02 / 06</span>
+            <h1 className="about-hero-title about-hero-stagger">
+              A legacy <span className="hero-italic">woven through time.</span>
+            </h1>
+            <p className="about-hero-desc about-hero-stagger">
+              A family-led textile journey from Surat—shaped by enterprise, manufacturing
+              experience, and a continuing ambition to grow.
+            </p>
 
-        <ScrollReveal delay={100}>
-          <div className="about-lead-mark">
-            <strong>
-              <AnimatedCounter target={1989} />
-            </strong>
-            <span>Surat · Gujarat · India</span>
+            <div className="about-hero-actions about-hero-stagger">
+              <a href="#about-story" className="button cinematic-btn-primary">
+                Read our story <ArrowUpRight size={16} />
+              </a>
+              <Link to="/business" className="cinematic-link-secondary">
+                Explore our fabrics <ArrowUpRight size={15} />
+              </Link>
+            </div>
+
+            <div className="about-hero-stats about-hero-stagger">
+              <div className="about-hero-stat">
+                <strong>
+                  <AnimatedCounter target={1989} />
+                </strong>
+                <span>Founded in Surat</span>
+              </div>
+              <div className="about-hero-stat">
+                <strong>
+                  <AnimatedCounter target={35} suffix="+" />
+                </strong>
+                <span>Years of Craft</span>
+              </div>
+              <div className="about-hero-stat">
+                <strong>Surat</strong>
+                <span>Gujarat, India</span>
+              </div>
+            </div>
           </div>
-        </ScrollReveal>
+
+          <div className="about-hero-visual about-hero-stagger">
+            <div className="about-hero-backing" aria-hidden="true" />
+            <div className="about-hero-card">
+              <img
+                src="/images/fabrics/fabric-textures.png"
+                alt="Illustrative woven fabrics and yarn in warm natural colors"
+              />
+              <span className="about-hero-stamp tabular">EST. 1989 · SURAT</span>
+              <div className="about-hero-caption">
+                <span>A closer look at Ashima Fabrics</span>
+                <small>Change · Convert · Create</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <OpeningSwatchFolio />
+      <div id="about-story">
+        <OpeningSwatchFolio />
+      </div>
 
       <section ref={timelineRef} className="timeline-section">
         <div className="container timeline-grid">
@@ -135,14 +204,8 @@ export default function AboutPage() {
             <span className="serif-italic">It is the starting point.</span>
           </h2>
           <p className="lead-copy">
-            Product quality is of supreme importance at Ashima. Our investment in R&amp;D
-            infrastructure, testing methods and disciplined processes ensures adherence to customer
-            specifications.
-          </p>
-          <p className="lead-copy" style={{ marginTop: 12 }}>
-            Our development approach combines modern equipment with a team that stays informed about
-            evolving textile technology through technical seminars, industry visits and guidance
-            from experienced professionals.
+            Investment in modern testing methods, disciplined inspection, and continuous technical
+            learning ensures every batch meets exact customer specifications.
           </p>
           <div className="rd-points">
             <span className="tag-pill">Testing methods</span>
@@ -151,8 +214,9 @@ export default function AboutPage() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={100}>
-          <div className="page-hero-visual" style={{ height: 360 }}>
+        <ScrollReveal delay={100} className="about-rd-visual-wrap">
+          <div className="about-rd-backing" aria-hidden="true" />
+          <div className="page-hero-visual">
             <img
               src="/images/fabrics/fabric-inspection.png"
               alt="Illustrative textile quality inspection"
@@ -164,17 +228,18 @@ export default function AboutPage() {
       </section>
 
       <section className="founder-band">
-        <div className="container founder-inner">
-          <div className="founder-monogram">SM</div>
-          <div style={{ maxWidth: 680 }}>
-            <span className="eyebrow">Leadership &amp; legacy</span>
-            <h2 style={{ marginTop: 8, marginBottom: 10 }}>Guided by experience.</h2>
-            <p className="lead-copy">
-              The founding journey in Surat began with <strong>Sanjay Mangukiya</strong> and family,
-              whose entrepreneurial commitment shaped Ashima Fabrics into a trusted textile
-              manufacturer.
-            </p>
-          </div>
+        <div className="container">
+          <ScrollReveal className="about-founder-card">
+            <div className="founder-monogram">SM</div>
+            <div style={{ maxWidth: 680 }}>
+              <span className="eyebrow">Leadership &amp; legacy</span>
+              <h2 style={{ marginTop: 8, marginBottom: 10 }}>Guided by experience.</h2>
+              <p className="lead-copy">
+                Led by <strong>Sanjay Mangukiya</strong> and family, whose entrepreneurial vision
+                and commitment to textile excellence continue to guide Ashima Fabrics forward.
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
