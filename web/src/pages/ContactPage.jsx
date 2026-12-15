@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, Copy, Check } from 'lucide-react';
 import { api } from '../api/client.js';
 import PageHero from '../components/PageHero.jsx';
+import ScrollReveal from '../components/ScrollReveal.jsx';
 
 const LOCATIONS = {
   office: {
@@ -82,7 +83,7 @@ export default function ContactPage() {
       />
 
       <section className="container section-pad contact-layout">
-        <div className="contact-details">
+        <ScrollReveal className="contact-details">
           <div>
             <span className="eyebrow">Direct channels</span>
             <h2 style={{ marginTop: 10, marginBottom: 18 }}>
@@ -146,9 +147,10 @@ export default function ContactPage() {
               P-1 to 4, Jay Ambey Industrial Estate, Near Delad Gam, Sayan, Surat, Gujarat, India
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
-        <form className="enquiry-form" onSubmit={handleSubmit}>
+        <ScrollReveal delay={80}>
+          <form className="enquiry-form" onSubmit={handleSubmit}>
           <span className="eyebrow">Send an enquiry</span>
           <h3 style={{ marginTop: 8 }}>How can we help?</h3>
           <p style={{ fontSize: 13.5, color: 'var(--muted)', marginTop: 4 }}>
@@ -265,7 +267,8 @@ export default function ContactPage() {
           >
             {submitting ? 'Sending enquiry...' : 'Submit Enquiry'} <Send size={15} />
           </button>
-        </form>
+          </form>
+        </ScrollReveal>
       </section>
 
       <section className="contact-map-band">

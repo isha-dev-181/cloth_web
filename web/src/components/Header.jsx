@@ -1,20 +1,34 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+import './Header.css';
 
 const NAV_ITEMS = [
-  { label: 'Home', to: '/' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Business', to: '/business' },
-  { label: 'Strengths', to: '/strengths' },
-  { label: 'CSR', to: '/csr' },
-  { label: 'Contact', to: '/contact' },
+  { number: '01', label: 'Home', to: '/' },
+  { number: '02', label: 'About Us', to: '/about' },
+  { number: '03', label: 'Business', to: '/business' },
+  { number: '04', label: 'Strengths', to: '/strengths' },
+  { number: '05', label: 'CSR', to: '/csr' },
+  { number: '06', label: 'Contact', to: '/contact' },
 ];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    function onKeyDown(e) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     function onScroll() {
@@ -66,10 +80,11 @@ export default function Header() {
           <button
             type="button"
             className="menu-toggle"
+            aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            {menuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
@@ -79,24 +94,44 @@ export default function Header() {
       </div>
 
       {menuOpen && (
-        <div className="mobile-drawer">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-          <Link to="/admin" className="nav-link" onClick={() => setMenuOpen(false)}>
-            Inquiry Desk
-          </Link>
-          <Link to="/contact" className="button button-dark" onClick={() => setMenuOpen(false)}>
-            Enquire <ArrowUpRight size={14} />
-          </Link>
+        <div className="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+          <nav className="mobile-drawer-list" aria-label="Mobile links">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                <span className="mobile-drawer-link-left">
+                  <span className="mobile-drawer-num tabular">{item.number}</span>
+                  <span className="mobile-drawer-label">{item.label}</span>
+                </span>
+                <ArrowUpRight size={16} color="var(--bronze)" />
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="mobile-drawer-footer">
+            <div className="mobile-drawer-actions">
+              <Link
+                to="/admin"
+                className="button button-outline"
+                onClick={() => setMenuOpen(false)}
+              >
+                Inquiry Desk
+              </Link>
+              <Link
+                to="/contact"
+                className="button button-dark"
+                onClick={() => setMenuOpen(false)}
+              >
+                Enquire <ArrowUpRight size={14} />
+              </Link>
+            </div>
+            <span className="mobile-drawer-note">Surat, Gujarat · Est. 1989</span>
+          </div>
         </div>
       )}
     </header>

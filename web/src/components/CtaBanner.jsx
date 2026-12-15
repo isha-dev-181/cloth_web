@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import ScrollReveal from './ScrollReveal.jsx';
 
 export default function CtaBanner({
   eyebrow = 'A conversation starts here',
@@ -13,27 +14,19 @@ export default function CtaBanner({
   return (
     <section className="cta-section">
       <div className="container cta-inner">
-        <div className="cta-copy">
+        <ScrollReveal className="cta-copy">
           <span className="eyebrow eyebrow-light">{eyebrow}</span>
           <h2>{title}</h2>
           <p>{description}</p>
-        </div>
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+        </ScrollReveal>
+        <ScrollReveal delay={80} className="cta-actions">
           <Link to={to} className="button button-light">
             {buttonLabel} <ArrowUpRight size={16} />
           </Link>
-          <Link
-            to={secondaryTo}
-            className="button"
-            style={{
-              background: 'transparent',
-              color: '#f5f1ea',
-              borderColor: 'rgba(245, 241, 234, 0.28)',
-            }}
-          >
+          <Link to={secondaryTo} className="button cta-btn-outline">
             {secondaryLabel}
           </Link>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

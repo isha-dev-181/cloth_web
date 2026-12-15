@@ -68,7 +68,7 @@ export default function StrengthsPage() {
                     style={isReversed ? { order: 3 } : undefined}
                   >
                     <span className="eyebrow">Core strength / {item.tag}</span>
-                    <h3 style={{ fontSize: 28, marginTop: 8, marginBottom: 14 }}>{item.title}</h3>
+                    <h3>{item.title}</h3>
                     <p className="lead-copy">{item.description}</p>
                   </div>
                   <div className="strength-art" style={isReversed ? { order: 2 } : undefined}>
@@ -82,13 +82,13 @@ export default function StrengthsPage() {
       </section>
 
       <section className="manifesto-band">
-        <div className="container">
+        <ScrollReveal className="container">
           <span className="eyebrow eyebrow-light">Our point of view</span>
           <h2>
             “The strength of a fabric business is built in the details—and in the people behind
             them.”
           </h2>
-        </div>
+        </ScrollReveal>
       </section>
 
       <CtaBanner title="Let’s build something together." />

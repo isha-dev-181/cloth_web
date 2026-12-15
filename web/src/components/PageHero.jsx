@@ -23,6 +23,16 @@ export default function PageHero({
           stagger: 0.09,
           ease: 'power3.out',
         });
+
+        gsap.fromTo(
+          '.page-hero-visual img',
+          { scale: 1.07 },
+          {
+            scale: 1,
+            duration: 1.15,
+            ease: 'power2.out',
+          }
+        );
       });
     },
     { scope: heroRef }

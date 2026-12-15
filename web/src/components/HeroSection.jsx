@@ -11,6 +11,8 @@ const FLOATING_SWATCHES = [
     src: '/images/fabrics/illustrative-loom.png',
     alt: 'Illustrative loom weaving a wide roll of ivory fabric',
     label: 'Weaving Craft',
+    meta: 'Water-jet & Rapier',
+    to: '/strengths',
     floatY: -10,
     floatX: 6,
     duration: 4.6,
@@ -21,6 +23,8 @@ const FLOATING_SWATCHES = [
     src: '/images/products/occasion-fabrics.png',
     alt: 'Decorative fabric for occasion wear',
     label: 'Dress Material',
+    meta: '70 – 165 GSM',
+    to: '/business?category=fancy-dress-material',
     floatY: -14,
     floatX: -7,
     duration: 3.9,
@@ -31,6 +35,8 @@ const FLOATING_SWATCHES = [
     src: '/images/products/home-furnishings.png',
     alt: 'Home furnishing fabric in a warm interior',
     label: 'Home Furnishing',
+    meta: '180 – 380 GSM',
+    to: '/business?category=home-furnishing',
     floatY: -11,
     floatX: 5,
     duration: 4.4,
@@ -41,6 +47,8 @@ const FLOATING_SWATCHES = [
     src: '/images/products/shirting-fabrics.png',
     alt: 'Pale blue and white shirting fabric',
     label: 'Shirting',
+    meta: '105 – 155 GSM',
+    to: '/business?category=shirting',
     floatY: 12,
     floatX: -6,
     duration: 4.1,
@@ -50,7 +58,9 @@ const FLOATING_SWATCHES = [
     slot: 'swatch-4',
     src: '/images/fabrics/fabric-textures.png',
     alt: 'Woven fabric texture',
-    label: 'Woven Textures',
+    label: 'Custom Fabrics',
+    meta: '65 – 300 GSM',
+    to: '/business?category=fabrics',
     floatY: -13,
     floatX: 7,
     duration: 3.7,
@@ -160,8 +170,8 @@ export default function HeroSection() {
             <span className="hero-italic">Creating possibilities.</span>
           </h1>
           <p className="cinematic-hero-desc hero-copy-stagger">
-            Textile experience shaped by people, process and possibility—bringing together
-            weaving heritage, quality discipline and collaborative fabric development.
+            Bringing together weaving heritage, quality discipline and collaborative fabric
+            development from Surat.
           </p>
 
           <div className="cinematic-hero-actions hero-copy-stagger">
@@ -205,17 +215,15 @@ export default function HeroSection() {
           </Link>
 
           {FLOATING_SWATCHES.map((item) => (
-            <div key={item.slot} className={`swatch-float ${item.slot}`}>
+            <Link key={item.slot} to={item.to} className={`swatch-float ${item.slot}`}>
               <img src={item.src} alt={item.alt} />
-              <span className="swatch-label">{item.label}</span>
-            </div>
+              <span className="swatch-label">
+                <span>{item.label}</span>
+                <small className="swatch-meta tabular">{item.meta}</small>
+              </span>
+            </Link>
           ))}
         </div>
-      </div>
-
-      <div className="container cinematic-hero-meta">
-        <span>01 / 06 · SURAT MILL · Original Ashima Fabrics weaving floor</span>
-        <span>ASHIMA · FABRICS · INDIA · CHANGE · CONVERT · CREATE</span>
       </div>
     </section>
   );
