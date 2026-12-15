@@ -1,0 +1,22 @@
+:root {
+  --ink: #2a1d17;
+  --ink-body: #33251f;
+  --brown: #5b4030;
+  --brown-hover: #422d21;
+  --bronze: #92765e;
+  --bronze-soft: #b89b7e;
+  --muted: #706258;
+  --paper: #f5f1ea;
+  --cream: #e9e0d4;
+  --cream-deep: #dfd3c3;
+  --line: #d8cec2;
+  --white: #fffdf9;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --shadow-soft: 0 24px 60px rgba(42, 29, 23, 0.1);
+  --shadow-card: 0 14px 36px rgba(42, 29, 23, 0.07);
+  --shadow-hover: 0 22px 48px rgba(42, 29, 23, 0.12);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --transition: 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
