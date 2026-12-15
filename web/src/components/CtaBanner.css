@@ -1,0 +1,141 @@
+.cta-section {
+  position: relative;
+  background-color: #1b120e;
+  background-image:
+    radial-gradient(circle at 82% 20%, rgba(184, 155, 126, 0.14), transparent 52%),
+    linear-gradient(to right, rgba(216, 206, 194, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(216, 206, 194, 0.06) 1px, transparent 1px);
+  background-size: auto, 64px 64px, 64px 64px;
+  color: var(--paper);
+  padding-block: 80px;
+  border-top: 1px solid rgba(216, 206, 194, 0.14);
+}
+
+.cta-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+  padding: 44px 48px;
+  background: rgba(34, 23, 18, 0.86);
+  border: 1px solid rgba(216, 206, 194, 0.18);
+  border-left: 3px solid var(--bronze-soft);
+  border-radius: var(--radius-md);
+  box-shadow: 0 28px 60px rgba(10, 6, 4, 0.35);
+}
+
+.cta-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cta-eyebrow-rule {
+  flex: 1;
+  max-width: 90px;
+  height: 1px;
+  background: rgba(210, 178, 147, 0.35);
+}
+
+.cta-copy h2 {
+  color: var(--paper);
+  margin-top: 12px;
+  margin-bottom: 12px;
+}
+
+.cta-copy p {
+  color: #cfc2b4;
+  font-size: 15.5px;
+  line-height: 1.7;
+  max-width: 52ch;
+}
+
+.cta-actions-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.cta-actions .button {
+  border-radius: 999px;
+  padding: 13px 24px;
+}
+
+.cta-btn-outline {
+  background: transparent;
+  color: #f5f1ea;
+  border-color: rgba(245, 241, 234, 0.28);
+}
+
+.cta-btn-outline:hover {
+  background: rgba(245, 241, 234, 0.08);
+  border-color: rgba(245, 241, 234, 0.6);
+  color: #fffdf9;
+}
+
+.cta-note {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b7a79a;
+}
+
+@media (max-width: 960px) {
+  .cta-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 34px 30px;
+  }
+
+  .cta-actions-wrap {
+    align-items: flex-start;
+  }
+
+  .cta-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .cta-section {
+    padding-block: 52px;
+  }
+
+  .cta-card {
+    padding: 26px 20px;
+    gap: 22px;
+  }
+
+  .cta-copy p {
+    font-size: 14.5px;
+  }
+
+  .cta-actions-wrap {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .cta-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cta-actions .button {
+    width: 100%;
+  }
+
+  .cta-note {
+    text-align: center;
+    font-size: 9.5px;
+  }
+}

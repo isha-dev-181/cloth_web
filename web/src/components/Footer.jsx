@@ -1,13 +1,21 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowUp } from 'lucide-react';
+import { ArrowUpRight, ArrowUp, Phone, Mail, MapPin } from 'lucide-react';
+import './Footer.css';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-main">
         <div className="footer-brand-col">
-          <strong>Ashima Fabrics</strong>
-          <div className="footer-tagline">CHANGE. CONVERT. CREATE.</div>
+          <div className="footer-brand-head">
+            <div className="footer-logo-badge">
+              <img src="/images/company/ashima-logo.png" alt="Ashima Fabrics emblem" />
+            </div>
+            <div>
+              <strong>Ashima Fabrics</strong>
+              <div className="footer-tagline">CHANGE · CONVERT · CREATE</div>
+            </div>
+          </div>
           <p>
             A textile enterprise rooted in Surat, bringing together experience, manufacturing
             knowledge and a commitment to fabric quality.
@@ -29,33 +37,35 @@ export default function Footer() {
 
         <div className="footer-contact">
           <span className="footer-label">Contact</span>
-          <p>
+          <div className="footer-contact-item">
+            <Phone size={14} />
             <a href="tel:+919712340452">+91 97123 40452</a>
-          </p>
-          <p>
-            <a href="mailto:inquiry.ashima@gmail.com">inquiry.ashima@gmail.com</a>
-          </p>
-          <div style={{ marginTop: 18 }}>
-            <Link
-              to="/contact"
-              className="button button-light"
-              style={{ padding: '10px 18px', fontSize: 12 }}
-            >
-              Start a conversation <ArrowUpRight size={14} />
-            </Link>
           </div>
+          <div className="footer-contact-item">
+            <Mail size={14} />
+            <a href="mailto:inquiry.ashima@gmail.com">inquiry.ashima@gmail.com</a>
+          </div>
+          <Link to="/contact" className="button button-light footer-cta-btn">
+            Start a conversation <ArrowUpRight size={14} />
+          </Link>
         </div>
 
-        <div className="footer-contact footer-location">
+        <div className="footer-location">
           <span className="footer-label">Surat, Gujarat</span>
-          <p>
-            <strong>Office:</strong> B-238, RJD Business Hub, B/h Bada Ganesh, Opp. Kasanagar,
-            Katargam, Surat
-          </p>
-          <p style={{ marginTop: 10 }}>
-            <strong>Factory:</strong> P-1 to 4, Jay Ambey Industrial Estate, Near Delad Gam, Sayan,
-            Surat
-          </p>
+          <div className="footer-address-stack">
+            <div className="footer-address-card">
+              <small>
+                <MapPin size={11} /> Office
+              </small>
+              <p>B-238, RJD Business Hub, B/h Bada Ganesh, Katargam, Surat</p>
+            </div>
+            <div className="footer-address-card">
+              <small>
+                <MapPin size={11} /> Factory
+              </small>
+              <p>P-1 to 4, Jay Ambey Industrial Estate, Near Delad Gam, Sayan, Surat</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -69,18 +79,8 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Ashima Fabrics. All rights reserved.</span>
         <button
           type="button"
+          className="footer-top-btn"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          style={{
-            background: 'transparent',
-            border: '1px solid rgba(216, 206, 194, 0.24)',
-            color: '#d8cec2',
-            padding: '7px 14px',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 6,
-            cursor: 'pointer',
-            fontSize: 12,
-          }}
         >
           Back to top <ArrowUp size={13} />
         </button>
