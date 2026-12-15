@@ -20,6 +20,7 @@ export default function BusinessPage() {
   const [search, setSearch] = useState('');
   const [activeFabric, setActiveFabric] = useState(null);
   const categoriesRef = useRef(null);
+  const gridRef = useRef(null);
 
   useGSAP(
     () => {
@@ -72,6 +73,38 @@ export default function BusinessPage() {
       return true;
     });
   }, [selectedCategory, selectedComposition, search]);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const cards = gsap.utils.toArray('.fabric-card');
+        if (!cards.length) return;
+        gsap.fromTo(
+          cards,
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.05,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+    },
+    { scope: gridRef, dependencies: [selectedCategory, selectedComposition, search] }
+  );
+
+  const hasActiveFilters =
+    selectedCategory !== 'all' || selectedComposition !== 'all' || search.trim() !== '';
+
+  function clearFilters() {
+    handleCategorySelect('all');
+    setSelectedComposition('all');
+    setSearch('');
+  }
 
   function handleCategorySelect(slug) {
     setSelectedCategory(slug);
@@ -181,66 +214,83 @@ export default function BusinessPage() {
       </section>
 
       <section id="fabric-catalog" className="container catalog-section">
-        <div className="section-header-row" style={{ marginBottom: 10 }}>
+        <div className="section-header-row" style={{ marginBottom: 14 }}>
           <div>
-            <span className="eyebrow">Interactive Swatch Explorer · Curated Archive</span>
+            <div className="catalog-eyebrow-row">
+              <span className="eyebrow">Interactive Swatch Explorer</span>
+              <span className="catalog-count-pill tabular">{fabrics.length} swatches</span>
+            </div>
             <h2>Explore fabric specifications &amp; request samples.</h2>
           </div>
-          <span className="tag-pill tabular">{fabrics.length} swatches</span>
+          {hasActiveFilters && (
+            <button type="button" className="catalog-reset-btn" onClick={clearFilters}>
+              Reset filters
+            </button>
+          )}
         </div>
 
         <div className="catalog-toolbar">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="filter-pills">
-              <button
-                type="button"
-                className={`filter-pill${selectedCategory === 'all' ? ' active' : ''}`}
-                onClick={() => handleCategorySelect('all')}
-              >
-                All Categories
-              </button>
-              {STATIC_CATEGORIES.map((cat) => (
-                <button
-                  key={cat.slug}
-                  type="button"
-                  className={`filter-pill${selectedCategory === cat.slug ? ' active' : ''}`}
-                  onClick={() => handleCategorySelect(cat.slug)}
-                >
-                  {cat.title}
-                </button>
-              ))}
+          <div className="catalog-toolbar-top">
+            <div className="search-box">
+              <Search size={16} color="#786b61" />
+              <input
+                type="text"
+                placeholder="Search weave, composition, code..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
             </div>
-
-            <div className="filter-pills">
-              {COMPOSITIONS.map((comp) => (
-                <button
-                  key={comp}
-                  type="button"
-                  className={`filter-pill${selectedComposition === comp ? ' active' : ''}`}
-                  style={{ fontSize: 11.5, padding: '6px 14px' }}
-                  onClick={() => setSelectedComposition(comp)}
-                >
-                  {comp === 'all' ? 'All Fibres' : comp}
-                </button>
-              ))}
-            </div>
+            <span className="catalog-showing tabular">
+              Showing {fabrics.length} of {STATIC_FABRICS.length} fabrics
+            </span>
           </div>
 
-          <div className="search-box">
-            <Search size={16} color="#786b61" />
-            <input
-              type="text"
-              placeholder="Search weave, composition, code..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
+          <div className="catalog-filter-groups">
+            <div className="catalog-filter-group">
+              <span className="catalog-filter-label">Category</span>
+              <div className="filter-pills">
+                <button
+                  type="button"
+                  className={`filter-pill${selectedCategory === 'all' ? ' active' : ''}`}
+                  onClick={() => handleCategorySelect('all')}
+                >
+                  All Categories
+                </button>
+                {STATIC_CATEGORIES.map((cat) => (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    className={`filter-pill${selectedCategory === cat.slug ? ' active' : ''}`}
+                    onClick={() => handleCategorySelect(cat.slug)}
+                  >
+                    {cat.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="catalog-filter-group">
+              <span className="catalog-filter-label">Fibre</span>
+              <div className="filter-pills filter-pills-fibres">
+                {COMPOSITIONS.map((comp) => (
+                  <button
+                    key={comp}
+                    type="button"
+                    className={`filter-pill${selectedComposition === comp ? ' active' : ''}`}
+                    onClick={() => setSelectedComposition(comp)}
+                  >
+                    {comp === 'all' ? 'All' : comp}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
         {fabrics.length === 0 ? (
           <p className="lead-copy">No matching fabric swatches found. Try clearing your filter.</p>
         ) : (
-          <div className="fabric-grid">
+          <div ref={gridRef} className="fabric-grid">
             {fabrics.map((item) => (
               <article key={item._id} className="fabric-card">
                 <div className="fabric-card-img">
