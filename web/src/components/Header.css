@@ -144,19 +144,9 @@
   border-color: var(--bronze);
 }
 
-.mobile-drawer {
+.mobile-drawer,
+.mobile-drawer-backdrop {
   display: none;
-}
-
-@keyframes drawerSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 960px) {
@@ -203,6 +193,29 @@
     display: inline-flex;
   }
 
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 68px;
+    bottom: 0;
+    background: rgba(27, 18, 14, 0.34);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 65;
+    transition: opacity 0.36s ease, visibility 0.36s ease;
+  }
+
+  .mobile-drawer-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   .mobile-drawer {
     position: absolute;
     left: 0;
@@ -219,7 +232,24 @@
     max-height: calc(100svh - 68px);
     overflow-y: auto;
     z-index: 70;
-    animation: drawerSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-14px);
+    clip-path: inset(0 0 100% 0);
+    transition:
+      opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      clip-path 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0.42s ease;
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    clip-path: inset(0 0 0% 0);
   }
 
   .mobile-drawer-list {
@@ -238,7 +268,22 @@
     text-decoration: none;
     color: var(--ink-body);
     border: 1px solid transparent;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.32s ease,
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .mobile-drawer.is-open .mobile-drawer-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(60ms + var(--item-index, 0) * 40ms),
+      calc(60ms + var(--item-index, 0) * 40ms),
+      0ms,
+      0ms;
   }
 
   .mobile-drawer-link-left {
@@ -277,6 +322,15 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-drawer.is-open .mobile-drawer-footer {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 260ms;
   }
 
   .mobile-drawer-actions {

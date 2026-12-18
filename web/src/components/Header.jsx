@@ -93,47 +93,58 @@ export default function Header() {
         <div className="scroll-progress-bar" style={{ width: `${progress}%` }} />
       </div>
 
-      {menuOpen && (
-        <div className="mobile-drawer" role="dialog" aria-label="Mobile navigation">
-          <nav className="mobile-drawer-list" aria-label="Mobile links">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="mobile-drawer-link-left">
-                  <span className="mobile-drawer-num tabular">{item.number}</span>
-                  <span className="mobile-drawer-label">{item.label}</span>
-                </span>
-                <ArrowUpRight size={16} color="var(--bronze)" />
-              </NavLink>
-            ))}
-          </nav>
+      <div
+        className={`mobile-drawer-backdrop${menuOpen ? ' is-open' : ''}`}
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+      />
 
-          <div className="mobile-drawer-footer">
-            <div className="mobile-drawer-actions" style={{ gridTemplateColumns: '1fr' }}>
-              {/* <Link
-                to="/admin"
-                className="button button-outline"
-                onClick={() => setMenuOpen(false)}
-              >
-                Inquiry Desk
-              </Link> */}
-              <Link
-                to="/contact"
-                className="button button-dark"
-                onClick={() => setMenuOpen(false)}
-              >
-                Enquire <ArrowUpRight size={14} />
-              </Link>
-            </div>
-            <span className="mobile-drawer-note">Surat, Gujarat · Est. 1989</span>
+      <div
+        className={`mobile-drawer${menuOpen ? ' is-open' : ''}`}
+        role="dialog"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        inert={!menuOpen ? '' : undefined}
+      >
+        <nav className="mobile-drawer-list" aria-label="Mobile links">
+          {NAV_ITEMS.map((item, idx) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              style={{ '--item-index': idx }}
+              className={({ isActive }) => `mobile-drawer-link${isActive ? ' active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span className="mobile-drawer-link-left">
+                <span className="mobile-drawer-num tabular">{item.number}</span>
+                <span className="mobile-drawer-label">{item.label}</span>
+              </span>
+              <ArrowUpRight size={16} color="var(--bronze)" />
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="mobile-drawer-footer">
+          <div className="mobile-drawer-actions" style={{ gridTemplateColumns: '1fr' }}>
+            {/* <Link
+              to="/admin"
+              className="button button-outline"
+              onClick={() => setMenuOpen(false)}
+            >
+              Inquiry Desk
+            </Link> */}
+            <Link
+              to="/contact"
+              className="button button-dark"
+              onClick={() => setMenuOpen(false)}
+            >
+              Enquire <ArrowUpRight size={14} />
+            </Link>
           </div>
+          <span className="mobile-drawer-note">Surat, Gujarat · Est. 1989</span>
         </div>
-      )}
+      </div>
     </header>
   );
 }
