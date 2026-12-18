@@ -230,13 +230,48 @@ export default function AboutPage() {
       <section className="founder-band">
         <div className="container">
           <ScrollReveal className="about-founder-card">
-            <div className="founder-monogram">SM</div>
+            <figure
+              style={{
+                margin: 0,
+                width: 176,
+                height: 224,
+                borderRadius: 4,
+                overflow: 'hidden',
+                border: '1px solid var(--line)',
+                boxShadow: 'var(--shadow-card)',
+                flexShrink: 0,
+                background: 'var(--cream)',
+              }}
+            >
+              <img
+                src="/images/company/founder-sanjay-mangukiya.jpg"
+                alt="Sanjay Mangukiya, Founder of Ashima Fabrics"
+                loading="lazy"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center top',
+                }}
+              />
+            </figure>
             <div style={{ maxWidth: 680 }}>
               <span className="eyebrow">Leadership &amp; legacy</span>
               <h2 style={{ marginTop: 8, marginBottom: 10 }}>Guided by experience.</h2>
               <p className="lead-copy">
                 Led by <strong>Sanjay Mangukiya</strong> and family, whose entrepreneurial vision
                 and commitment to textile excellence continue to guide Ashima Fabrics forward.
+              </p>
+              <p
+                style={{
+                  marginTop: 12,
+                  fontSize: 12,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: 'var(--bronze)',
+                }}
+              >
+                Sanjay Mangukiya · Founder, Est. 1989
               </p>
             </div>
           </ScrollReveal>

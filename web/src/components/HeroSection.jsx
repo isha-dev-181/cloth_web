@@ -183,6 +183,18 @@ export default function HeroSection() {
             </Link>
           </div>
 
+          <Link to="/about" className="hero-founder-badge hero-copy-stagger">
+            <img
+              src="/images/company/founder-sanjay-mangukiya.jpg"
+              alt="Sanjay Mangukiya, Founder of Ashima Fabrics"
+            />
+            <div>
+              <strong>Sanjay Mangukiya</strong>
+              <span>Founder · Est. 1989, Surat</span>
+            </div>
+            <ArrowUpRight size={14} className="hero-founder-arrow" />
+          </Link>
+
           <div className="cinematic-stats-row hero-copy-stagger">
             <div className="cinematic-stat">
               <strong>
