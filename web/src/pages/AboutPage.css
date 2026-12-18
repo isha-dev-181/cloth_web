@@ -223,6 +223,103 @@
   color: var(--muted);
 }
 
+/* Textile Heritage & Home Furnishing Grid */
+.about-heritage-band {
+  background: var(--cream);
+  padding-block: 80px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-product-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-product-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.about-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--bronze);
+}
+
+.about-product-card h3 {
+  font-size: 20px;
+}
+
+.about-product-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 5-Pillar Manufacturing Approach List */
+.about-approach-list {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.about-approach-item {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 14px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  align-items: baseline;
+}
+
+.about-approach-item strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-approach-item span {
+  color: var(--muted);
+}
+
+/* Brand Philosophy Band (amofii) */
+.about-philosophy-band {
+  background: var(--ink);
+  color: var(--paper);
+  padding-block: 80px;
+  text-align: center;
+}
+
+.about-philosophy-inner {
+  max-width: 760px;
+}
+
+.about-philosophy-inner h2 {
+  color: var(--paper);
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 14px;
+  margin-bottom: 16px;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+}
+
+.about-philosophy-inner p {
+  color: #cfc2b4;
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.about-philosophy-inner strong {
+  color: #f5f1ea;
+}
+
 /* R&D Layered Frame */
 .about-rd-visual-wrap {
   position: relative;
@@ -270,6 +367,10 @@
 
   .about-hero-card img {
     height: 300px;
+  }
+
+  .about-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -333,5 +434,19 @@
     align-items: flex-start;
     gap: 20px;
     padding: 24px 20px;
+  }
+
+  .about-heritage-band,
+  .about-philosophy-band {
+    padding-block: 56px;
+  }
+
+  .about-product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-approach-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

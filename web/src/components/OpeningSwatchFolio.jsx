@@ -37,8 +37,9 @@ export default function OpeningSwatchFolio() {
             A family-led journey that began in 1989.
           </h2>
           <p className="lead-copy">
-            As you scroll, open the Ashima archive folio—tracing our beginnings in Surat from a
-            focused textile unit to integrated weaving, grey fabrics and finished textile solutions.
+            As you scroll, open the Ashima archive folio—tracing our Surat textile roots from grey
+            fabrics and home furnishing to our 2025 expansion into garment manufacturing, in-house
+            finishing, and the birth of <strong>amofii</strong>.
           </p>
         </div>
 

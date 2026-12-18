@@ -156,38 +156,52 @@ export default function AboutPage() {
 
             <ScrollReveal>
               <div className="timeline-item">
-                <div className="timeline-year tabular">1989</div>
+                <div className="timeline-year tabular">1989–90</div>
                 <div>
-                  <h3>The beginning</h3>
+                  <h3>The beginning in Surat</h3>
                   <p className="lead-copy" style={{ fontSize: 14.5, marginTop: 6 }}>
-                    A small textile unit is established in Surat, laying the foundation for a
-                    family-driven textile enterprise.
+                    Rooted in Surat, India’s textile hub, our journey began with a passion for
+                    textiles—establishing a family-driven unit built on craft and enterprise.
                   </p>
                 </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={80}>
+            <ScrollReveal delay={70}>
               <div className="timeline-item">
                 <div className="timeline-year">Growth</div>
                 <div>
-                  <h3>Expanding capabilities</h3>
+                  <h3>Grey fabrics &amp; home furnishing</h3>
                   <p className="lead-copy" style={{ fontSize: 14.5, marginTop: 6 }}>
-                    Development across grey fabrics, modern weaving looms and finished fabrics
-                    serving diverse apparel and furnishing markets.
+                    Expanded into grey fabrics, modern weaving looms and home furnishing products
+                    including dohars, comforters, pillow covers and bed sheets.
                   </p>
                 </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={160}>
+            <ScrollReveal delay={140}>
+              <div className="timeline-item">
+                <div className="timeline-year tabular">2025</div>
+                <div>
+                  <h3>Garment manufacturing &amp; amofii</h3>
+                  <p className="lead-copy" style={{ fontSize: 14.5, marginTop: 6 }}>
+                    Took our fabric expertise one step further by entering garment manufacturing and
+                    in-house finishing—giving birth to <strong>amofii</strong>, connecting textile
+                    heritage with fashion.
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={210}>
               <div className="timeline-item">
                 <div className="timeline-year">Today</div>
                 <div>
-                  <h3>Looking ahead</h3>
+                  <h3>From fabric to fashion</h3>
                   <p className="lead-copy" style={{ fontSize: 14.5, marginTop: 6 }}>
-                    Continuing to build on manufacturing knowledge, customer understanding and
-                    custom fabric development.
+                    Moving forward with experience, precision and integrated manufacturing—from
+                    greige and home furnishing textiles to finished garments.
                   </p>
                 </div>
               </div>
@@ -196,21 +210,64 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="about-heritage-band">
+        <div className="container">
+          <div className="section-header-row" style={{ marginBottom: 32 }}>
+            <div>
+              <span className="eyebrow">Our textile heritage</span>
+              <h2>Grey fabrics &amp; home furnishing range.</h2>
+            </div>
+            <Link to="/business" className="underlined-link">
+              View fabric catalog <ArrowUpRight size={15} />
+            </Link>
+          </div>
+          <p className="lead-copy" style={{ maxWidth: 720, marginBottom: 28 }}>
+            Our foundation lies in textile manufacturing, with deep experience in grey fabrics and
+            home furnishing materials that shaped our understanding of production and quality at
+            every stage.
+          </p>
+          <div className="about-product-grid">
+            {[
+              { no: '01', name: 'Dohars', note: 'Lightweight quilted layers' },
+              { no: '02', name: 'Comforters', note: 'Layered bedding warmth' },
+              { no: '03', name: 'Pillow Covers', note: 'Considered finishes' },
+              { no: '04', name: 'Bed Sheets', note: 'Everyday comfort' },
+              { no: '05', name: 'Grey Fabrics', note: 'Home furnishing base' },
+            ].map((item) => (
+              <div key={item.no} className="about-product-card">
+                <span className="eyebrow tabular">{item.no}</span>
+                <h3>{item.name}</h3>
+                <p>{item.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="container section-pad r-and-d-grid">
         <ScrollReveal>
-          <span className="eyebrow">Research &amp; development</span>
+          <span className="eyebrow">Our approach to manufacturing</span>
           <h2 style={{ marginTop: 12, marginBottom: 18 }}>
             Quality is not an afterthought.{' '}
             <span className="serif-italic">It is the starting point.</span>
           </h2>
           <p className="lead-copy">
-            Investment in modern testing methods, disciplined inspection, and continuous technical
-            learning ensures every batch meets exact customer specifications.
+            We believe the journey of a product matters as much as the finished result—combining
+            in-house finishing, disciplined testing and process oversight across every batch.
           </p>
-          <div className="rd-points">
-            <span className="tag-pill">Testing methods</span>
-            <span className="tag-pill">Quality specifications</span>
-            <span className="tag-pill">Design &amp; development</span>
+          <div className="about-approach-list">
+            {[
+              ['Manufacturing', 'Bringing experience and production capabilities together.'],
+              ['In-House Finishing', 'Taking care of the finishing process within our operations.'],
+              ['Quality', 'Giving attention to the quality of the finished product.'],
+              ['Process Control', 'Maintaining oversight throughout the manufacturing journey.'],
+              ['Precision', 'Paying attention to the details that shape the final product.'],
+            ].map(([title, desc]) => (
+              <div key={title} className="about-approach-item">
+                <strong>{title}</strong>
+                <span>{desc}</span>
+              </div>
+            ))}
           </div>
         </ScrollReveal>
 
@@ -222,9 +279,21 @@ export default function AboutPage() {
               alt="Illustrative textile quality inspection"
               loading="lazy"
             />
-            <figcaption>Quality inspection &amp; testing discipline</figcaption>
+            <figcaption>Quality inspection &amp; in-house finishing</figcaption>
           </div>
         </ScrollReveal>
+      </section>
+
+      <section className="about-philosophy-band">
+        <div className="container about-philosophy-inner">
+          <span className="eyebrow eyebrow-light">From Fabric to Fashion · The Birth of amofii</span>
+          <h2>“Wear What You Love.”</h2>
+          <p>
+            In 2025, our vision evolved beyond fabrics—bringing together decades of Surat textile
+            experience and a fresh perspective on garment manufacturing and finishing through{' '}
+            <strong>amofii</strong>.
+          </p>
+        </div>
       </section>
 
       <section className="founder-band">
