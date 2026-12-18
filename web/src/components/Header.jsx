@@ -114,14 +114,14 @@ export default function Header() {
           </nav>
 
           <div className="mobile-drawer-footer">
-            <div className="mobile-drawer-actions">
-              <Link
+            <div className="mobile-drawer-actions" style={{ gridTemplateColumns: '1fr' }}>
+              {/* <Link
                 to="/admin"
                 className="button button-outline"
                 onClick={() => setMenuOpen(false)}
               >
                 Inquiry Desk
-              </Link>
+              </Link> */}
               <Link
                 to="/contact"
                 className="button button-dark"
