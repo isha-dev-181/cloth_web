@@ -182,6 +182,19 @@ export default function AboutPage() {
 
             <ScrollReveal delay={140}>
               <div className="timeline-item">
+                <div className="timeline-year tabular">2021</div>
+                <div>
+                  <h3>The next generation joins</h3>
+                  <p className="lead-copy" style={{ fontSize: 14.5, marginTop: 6 }}>
+                    Manav joined the business, bringing a fresh, forward-looking approach to
+                    manufacturing, production and finishing processes.
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={210}>
+              <div className="timeline-item">
                 <div className="timeline-year tabular">2025</div>
                 <div>
                   <h3>Garment manufacturing &amp; amofii</h3>
@@ -194,7 +207,7 @@ export default function AboutPage() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={210}>
+            <ScrollReveal delay={280}>
               <div className="timeline-item">
                 <div className="timeline-year">Today</div>
                 <div>
@@ -298,52 +311,51 @@ export default function AboutPage() {
 
       <section className="founder-band">
         <div className="container">
-          <ScrollReveal className="about-founder-card">
-            <figure
-              style={{
-                margin: 0,
-                width: 176,
-                height: 224,
-                borderRadius: 4,
-                overflow: 'hidden',
-                border: '1px solid var(--line)',
-                boxShadow: 'var(--shadow-card)',
-                flexShrink: 0,
-                background: 'var(--cream)',
-              }}
-            >
-              <img
-                src="/images/company/founder-sanjay-mangukiya.jpg"
-                alt="Sanjay Mangukiya, Founder of Ashima Fabrics"
-                loading="lazy"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center top',
-                }}
-              />
-            </figure>
-            <div style={{ maxWidth: 680 }}>
-              <span className="eyebrow">Leadership &amp; legacy</span>
-              <h2 style={{ marginTop: 8, marginBottom: 10 }}>Guided by experience.</h2>
-              <p className="lead-copy">
-                Led by <strong>Sanjay Mangukiya</strong> and family, whose entrepreneurial vision
-                and commitment to textile excellence continue to guide Ashima Fabrics forward.
-              </p>
-              <p
-                style={{
-                  marginTop: 12,
-                  fontSize: 12,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: 'var(--bronze)',
-                }}
-              >
-                Sanjay Mangukiya · Founder, Est. 1989
-              </p>
-            </div>
-          </ScrollReveal>
+          <div style={{ marginBottom: 28 }}>
+            <span className="eyebrow">Leadership &amp; legacy</span>
+            <h2 style={{ marginTop: 8 }}>Guided by experience. Carrying the legacy forward.</h2>
+          </div>
+
+          <div className="about-leadership-grid">
+            <ScrollReveal className="about-founder-card">
+              <figure className="about-founder-portrait">
+                <img
+                  src="/images/company/founder-sanjay-mangukiya.jpg"
+                  alt="Sanjay Mangukiya, Founder of Ashima Fabrics"
+                  loading="lazy"
+                />
+              </figure>
+              <div>
+                <span className="eyebrow">Founder · Est. 1989</span>
+                <h3 style={{ marginTop: 6, marginBottom: 10 }}>Sanjay Mangukiya</h3>
+                <p className="lead-copy" style={{ fontSize: 14.5 }}>
+                  Whose entrepreneurial vision and commitment to textile excellence laid the
+                  foundations of Ashima Fabrics in Surat and continue to guide the enterprise
+                  forward.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={90} className="about-founder-card">
+              <figure className="about-founder-portrait">
+                <img
+                  src="/images/company/founder-manav.jpg"
+                  alt="Manav, Next-Generation Leadership at Ashima Fabrics and amofii"
+                  loading="lazy"
+                />
+              </figure>
+              <div>
+                <span className="eyebrow">Carrying the Legacy Forward · Joined 2021</span>
+                <h3 style={{ marginTop: 6, marginBottom: 10 }}>Manav</h3>
+                <p className="lead-copy" style={{ fontSize: 14.5 }}>
+                  Joining in 2021 with active involvement in manufacturing, production and finishing,
+                  he helped strengthen the move from textiles into garment production and the
+                  development of <strong>amofii</strong>—uniting textile heritage with contemporary
+                  fashion.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
         </div>
       </section>
 
