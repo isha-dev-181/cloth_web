@@ -42,6 +42,10 @@ export default function Footer() {
             <a href="tel:+919712340452">+91 97123 40452</a>
           </div>
           <div className="footer-contact-item">
+            <Phone size={14} />
+            <a href="tel:+916352557924">+91 63525 57924</a>
+          </div>
+          <div className="footer-contact-item">
             <Mail size={14} />
             <a href="mailto:inquiry.ashima@gmail.com">inquiry.ashima@gmail.com</a>
           </div>
@@ -57,7 +61,10 @@ export default function Footer() {
               <small>
                 <MapPin size={11} /> Office
               </small>
-              <p>B-238, RJD Business Hub, B/h Bada Ganesh, Katargam, Surat</p>
+              <p>
+                Ashima House, Plot No. 20, Kailashdham Co.Op. Hou. Society Ltd, Opp. Mahavir Nagar
+                Society, Near Venus Building, Minaxi Wadi, Katargam, Surat - 395004
+              </p>
             </div>
             <div className="footer-address-card">
               <small>

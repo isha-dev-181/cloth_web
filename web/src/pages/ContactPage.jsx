@@ -7,8 +7,9 @@ import ScrollReveal from '../components/ScrollReveal.jsx';
 const LOCATIONS = {
   office: {
     label: '01 · OFFICE',
-    title: 'RJD Business Hub, Katargam',
-    address: 'B-238, RJD Business Hub, B/h Bada Ganesh, Opp. Kasanagar, Katargam, Surat, Gujarat',
+    title: 'Ashima House, Katargam',
+    address:
+      'Ashima House, Plot No. 20, Kailashdham Co.Op. Hou. Society Ltd, Opp. Mahavir Nagar Society, Near Venus Building, Minaxi Wadi, Katargam, Surat - 395004, Gujarat',
     coords: '21.2266° N, 72.8312° E',
   },
   factory: {
@@ -107,6 +108,17 @@ export default function ContactPage() {
                 {copied === 'phone' ? 'Copied' : 'Copy'}
               </button>
             </p>
+            <p style={{ marginTop: 6 }}>
+              <a href="tel:+916352557924">+91 63525 57924</a>
+              <button
+                type="button"
+                className="copy-btn"
+                onClick={() => copyValue('phone2', '+91 63525 57924')}
+              >
+                {copied === 'phone2' ? <Check size={12} /> : <Copy size={12} />}
+                {copied === 'phone2' ? 'Copied' : 'Copy'}
+              </button>
+            </p>
           </div>
 
           <div className="contact-block">
@@ -133,8 +145,8 @@ export default function ContactPage() {
               Office
             </small>
             <p>
-              B-238, RJD Business Hub, B/h Bada Ganesh, Opp. Kasanagar, Katargam, Surat, Gujarat,
-              India
+              Ashima House, Plot No. 20, Kailashdham Co.Op. Hou. Society Ltd, Opp. Mahavir Nagar
+              Society, Near Venus Building, Minaxi Wadi, Katargam, Surat - 395004, Gujarat, India
             </p>
           </div>
 
