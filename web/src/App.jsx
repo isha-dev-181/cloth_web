@@ -8,7 +8,6 @@ import BusinessPage from './pages/BusinessPage.jsx';
 import StrengthsPage from './pages/StrengthsPage.jsx';
 import CsrPage from './pages/CsrPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
-import AdminPage from './pages/AdminPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function ScrollToTop() {
@@ -32,7 +31,6 @@ export default function App() {
           <Route path="/strengths" element={<StrengthsPage />} />
           <Route path="/csr" element={<CsrPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

@@ -31,7 +31,6 @@ export default function Footer() {
             <Link to="/strengths">Strengths</Link>
             <Link to="/csr">CSR</Link>
             <Link to="/contact">Contact</Link>
-            <Link to="/admin">Inquiry Desk</Link>
           </div>
         </div>
 

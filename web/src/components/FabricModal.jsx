@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
-import { api } from '../api/client.js';
 
 export default function FabricModal({ fabric, onClose }) {
   const [form, setForm] = useState({
@@ -10,30 +9,32 @@ export default function FabricModal({ fabric, onClose }) {
     company: '',
     message: `Requesting a physical swatch / specification sheet for ${fabric.name} (${fabric.code}).`,
   });
-  const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null);
-  const [error, setError] = useState('');
 
   if (!fabric) return null;
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    setSubmitting(true);
-    setError('');
-    try {
-      const res = await api.submitInquiry({
-        ...form,
-        subject: `Swatch Request: ${fabric.name} (${fabric.code})`,
-        fabricCategory: fabric.categoryName,
-        fabricItem: `${fabric.name} (${fabric.code})`,
-        requestType: 'swatch',
-      });
-      setResult(res);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSubmitting(false);
-    }
+    const referenceId = `ASH-${Date.now().toString(36).toUpperCase()}`;
+    const subject = `Swatch Request: ${fabric.name} (${fabric.code})`;
+    const body = [
+      `Reference ID: ${referenceId}`,
+      `Fabric: ${fabric.name} (${fabric.code})`,
+      `Category: ${fabric.categoryName}`,
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone: ${form.phone}` : null,
+      form.company ? `Company: ${form.company}` : null,
+      '',
+      form.message,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.location.href = `mailto:inquiry.ashima@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+    setResult({ referenceId });
   }
 
   return (
@@ -87,8 +88,8 @@ export default function FabricModal({ fabric, onClose }) {
                 <CheckCircle2 size={18} /> Swatch Request Recorded
               </div>
               <p style={{ marginTop: 6 }}>
-                Reference ID: <strong>{result.data?.referenceId}</strong>. Our Surat textile team
-                will reach out shortly.
+                Reference ID: <strong>{result.referenceId}</strong>. Your email application has
+                been prepared to send this swatch request to our Surat team.
               </p>
             </div>
           ) : (
@@ -140,14 +141,8 @@ export default function FabricModal({ fabric, onClose }) {
                   />
                 </div>
               </div>
-              {error && <div className="form-feedback error">{error}</div>}
-              <button
-                type="submit"
-                disabled={submitting}
-                className="button button-dark"
-                style={{ marginTop: 14, width: '100%' }}
-              >
-                {submitting ? 'Submitting...' : 'Send Swatch Request'}
+              <button type="submit" className="button button-dark" style={{ marginTop: 14, width: '100%' }}>
+                Prepare Swatch Request
               </button>
             </form>
           )}

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Send, CheckCircle2, Copy, Check } from 'lucide-react';
-import { api } from '../api/client.js';
 import PageHero from '../components/PageHero.jsx';
 import ScrollReveal from '../components/ScrollReveal.jsx';
 
@@ -31,9 +30,7 @@ export default function ContactPage() {
     subject: 'Fabric enquiry',
     message: '',
   });
-  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState(null);
-  const [error, setError] = useState('');
   const [copied, setCopied] = useState('');
   const [activeLoc, setActiveLoc] = useState('office');
 
@@ -43,30 +40,40 @@ export default function ContactPage() {
     setTimeout(() => setCopied(''), 1800);
   }
 
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    setSubmitting(true);
-    setError('');
-    setFeedback(null);
+    const referenceId = `ASH-${Date.now().toString(36).toUpperCase()}`;
+    const body = [
+      `Reference ID: ${referenceId}`,
+      `Enquiry Type: ${form.requestType}`,
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone: ${form.phone}` : null,
+      form.fabricCategory ? `Category: ${form.fabricCategory}` : null,
+      '',
+      form.message,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    try {
-      const res = await api.submitInquiry(form);
-      setFeedback(res);
-      setForm({
-        name: '',
-        email: '',
-        phone: '',
-        company: '',
-        fabricCategory: '',
-        requestType: 'general',
-        subject: 'Fabric enquiry',
-        message: '',
-      });
-    } catch (err) {
-      setError(err.message || 'Could not submit enquiry. Please check server connection.');
-    } finally {
-      setSubmitting(false);
-    }
+    window.location.href = `mailto:inquiry.ashima@gmail.com?subject=${encodeURIComponent(
+      form.subject || 'Fabric enquiry'
+    )}&body=${encodeURIComponent(body)}`;
+
+    setFeedback({
+      message: 'Your email application should open with the enquiry prepared.',
+      referenceId,
+    });
+    setForm({
+      name: '',
+      email: '',
+      phone: '',
+      company: '',
+      fabricCategory: '',
+      requestType: 'general',
+      subject: 'Fabric enquiry',
+      message: '',
+    });
   }
 
   const currentLoc = LOCATIONS[activeLoc];
@@ -166,7 +173,7 @@ export default function ContactPage() {
           <span className="eyebrow">Send an enquiry</span>
           <h3 style={{ marginTop: 8 }}>How can we help?</h3>
           <p style={{ fontSize: 13.5, color: 'var(--muted)', marginTop: 4 }}>
-            Your enquiry is saved directly to our database so our Surat team can respond promptly.
+            Prepare your enquiry below to send directly to our Surat team via email.
           </p>
 
           <div className="intent-tabs" role="group" aria-label="Enquiry type">
@@ -264,20 +271,13 @@ export default function ContactPage() {
                 <CheckCircle2 size={18} /> {feedback.message}
               </div>
               <p style={{ marginTop: 4 }}>
-                Reference ID: <strong>{feedback.data?.referenceId}</strong>
+                Reference ID: <strong>{feedback.referenceId}</strong>
               </p>
             </div>
           )}
 
-          {error && <div className="form-feedback error">{error}</div>}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="button button-dark"
-            style={{ marginTop: 20, width: '100%' }}
-          >
-            {submitting ? 'Sending enquiry...' : 'Submit Enquiry'} <Send size={15} />
+          <button type="submit" className="button button-dark" style={{ marginTop: 20, width: '100%' }}>
+            Prepare Enquiry <Send size={15} />
           </button>
           </form>
         </ScrollReveal>

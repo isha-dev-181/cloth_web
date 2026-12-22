@@ -186,7 +186,7 @@ export default function AboutPage() {
                 <div>
                   <h3>The next generation joins</h3>
                   <p className="lead-copy" style={{ fontSize: 14.5, marginTop: 6 }}>
-                    Manav joined the business, bringing a fresh, forward-looking approach to
+                    Manav Mangukiya joined the business, bringing a fresh, forward-looking approach to
                     manufacturing, production and finishing processes.
                   </p>
                 </div>
@@ -340,13 +340,13 @@ export default function AboutPage() {
               <figure className="about-founder-portrait">
                 <img
                   src="/images/company/founder-manav.jpg"
-                  alt="Manav, Next-Generation Leadership at Ashima Fabrics and amofii"
+                  alt="Manav Mangukiya, Next-Generation Leadership at Ashima Fabrics and amofii"
                   loading="lazy"
                 />
               </figure>
               <div>
                 <span className="eyebrow">Carrying the Legacy Forward · Joined 2021</span>
-                <h3 style={{ marginTop: 6, marginBottom: 10 }}>Manav</h3>
+                <h3 style={{ marginTop: 6, marginBottom: 10 }}>Manav Mangukiya</h3>
                 <p className="lead-copy" style={{ fontSize: 14.5 }}>
                   Joining in 2021 with active involvement in manufacturing, production and finishing,
                   he helped strengthen the move from textiles into garment production and the
